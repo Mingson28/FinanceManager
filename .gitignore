@@ -1,0 +1,56 @@
+
+# Documentacao auxiliar
+HELP.md
+
+# Maven e compilacao
+target/
+build/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Configuracoes locais e credenciais
+/src/main/resources/application.properties
+/src/main/resources/application-*.properties
+.env
+.env.*
+!.env.example
+
+# Ficheiros de backup
+*.bak
+*.backup
+*~
+
+# STS / Eclipse
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

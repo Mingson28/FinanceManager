@@ -1,0 +1,22 @@
+
+spring.application.name=finance-manager
+
+# Configuracao MySQL
+spring.datasource.url=jdbc:mysql://localhost:3306/finance_manager
+spring.datasource.username=SEU_UTILIZADOR_MYSQL
+spring.datasource.password=SUA_PASSWORD_MYSQL
+
+# Driver MySQL
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# JPA / Hibernate
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# Configuracoes JWT
+app.jwt.secret=COLOQUE_AQUI_UMA_CHAVE_SECRETA_FORTE
+app.jwt.expiration=86400000
+
+# Spring Security
+spring.autoconfigure.exclude=org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
