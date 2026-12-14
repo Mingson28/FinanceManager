@@ -1,3 +1,4 @@
+
 package com.mssystech.finance_manager.config;
 
 import java.util.List;
@@ -17,15 +18,28 @@ public class CorsConfig {
         CorsConfiguration configuracao = new CorsConfiguration();
 
         configuracao.setAllowedOrigins(
-                List.of("http://localhost:5173")
+                List.of(
+                        "http://localhost:5173",
+                        "http://localhost:4173"
+                )
         );
 
         configuracao.setAllowedMethods(
-                List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                List.of(
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "PATCH",
+                        "DELETE",
+                        "OPTIONS"
+                )
         );
 
         configuracao.setAllowedHeaders(
-                List.of("Authorization", "Content-Type")
+                List.of(
+                        "Authorization",
+                        "Content-Type"
+                )
         );
 
         configuracao.setAllowCredentials(false);

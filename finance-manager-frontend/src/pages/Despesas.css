@@ -1,0 +1,595 @@
+
+/* =========================================
+   PÁGINA DE DESPESAS
+========================================= */
+
+.despesas-page {
+  width: 100%;
+  color: #1e293b;
+  animation: despesasFadeIn 0.4s ease;
+}
+
+@keyframes despesasFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.despesas-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.despesas-eyebrow {
+  display: inline-block;
+  margin-bottom: 9px;
+  color: #dc5b45;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.despesas-header h1 {
+  margin: 0;
+  color: #172033;
+  font-size: 29px;
+  font-weight: 800;
+}
+
+.despesas-header p {
+  margin: 8px 0 0;
+  color: #7b8495;
+  font-size: 14px;
+}
+
+.despesas-new-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e85b45, #f18a48);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(232, 91, 69, 0.2);
+  transition: 0.25s ease;
+}
+
+.despesas-new-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(232, 91, 69, 0.3);
+}
+
+.despesas-new-button span {
+  font-size: 19px;
+  line-height: 1;
+}
+
+/* =========================================
+   CARTÕES DE RESUMO
+========================================= */
+
+.despesas-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.despesas-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  min-height: 125px;
+  padding: 23px;
+  border: 1px solid #edf0f4;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.035);
+  transition: 0.25s ease;
+}
+
+.despesas-summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+}
+
+.despesas-card-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 53px;
+  height: 53px;
+  border-radius: 14px;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.despesas-icon-total {
+  background: #fff0ec;
+  color: #e45b45;
+}
+
+.despesas-icon-count {
+  background: #fff4e8;
+  color: #e68a35;
+}
+
+.despesas-summary-card div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.despesas-summary-card span {
+  color: #7b8495;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.despesas-summary-card strong {
+  color: #202b3d;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.despesas-summary-card small {
+  color: #9aa2af;
+  font-size: 11px;
+}
+
+/* =========================================
+   CONTEÚDO PRINCIPAL
+========================================= */
+
+.despesas-content {
+  padding: 25px;
+  border: 1px solid #edf0f4;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.035);
+}
+
+.despesas-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.despesas-section-heading h2 {
+  margin: 0;
+  color: #202b3d;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.despesas-section-heading p {
+  margin: 6px 0 0;
+  color: #8992a1;
+  font-size: 12px;
+}
+
+.despesas-record-count {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #fff0ec;
+  color: #d95743;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================
+   FILTROS
+========================================= */
+
+.despesas-filters {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr auto;
+  align-items: end;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding: 19px;
+  border: 1px solid #f0f1f4;
+  border-radius: 12px;
+  background: #fafbfc;
+}
+
+.despesas-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.despesas-filter-group label {
+  color: #596579;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.despesas-filter-group input,
+.despesas-filter-group select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 11px;
+  border: 1px solid #e1e5eb;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #344054;
+  font-family: inherit;
+  font-size: 12px;
+  transition: 0.2s ease;
+}
+
+.despesas-filter-group input:focus,
+.despesas-filter-group select:focus {
+  border-color: #e76b50;
+  box-shadow: 0 0 0 3px rgba(231, 107, 80, 0.1);
+}
+
+.despesas-filter-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.despesas-apply-button,
+.despesas-clear-button {
+  height: 42px;
+  padding: 0 15px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.despesas-apply-button {
+  border: none;
+  background: #e45b45;
+  color: #ffffff;
+}
+
+.despesas-apply-button:hover {
+  background: #ca4936;
+}
+
+.despesas-clear-button {
+  border: 1px solid #e1e5eb;
+  background: #ffffff;
+  color: #647084;
+}
+
+.despesas-clear-button:hover {
+  background: #f1f3f6;
+}
+
+/* =========================================
+   MENSAGENS
+========================================= */
+
+.despesas-alert {
+  margin-bottom: 18px;
+  padding: 12px 15px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.despesas-alert-error {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b42318;
+}
+
+.despesas-alert-success {
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.despesas-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  gap: 13px;
+  color: #8992a1;
+  font-size: 13px;
+}
+
+.despesas-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #fee2dc;
+  border-top-color: #e45b45;
+  border-radius: 50%;
+  animation: despesasSpin 0.8s linear infinite;
+}
+
+@keyframes despesasSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   TABELA
+========================================= */
+
+.despesas-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.despesas-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.despesas-table thead {
+  background: #fafbfc;
+}
+
+.despesas-table th {
+  padding: 14px 13px;
+  border-bottom: 1px solid #edf0f4;
+  color: #8791a1;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.despesas-table td {
+  padding: 15px 13px;
+  border-bottom: 1px solid #f0f2f5;
+  color: #475467;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.despesas-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.despesas-table tbody tr:hover {
+  background: #fffaf8;
+}
+
+.despesas-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.despesas-description {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.despesas-description strong {
+  color: #344054;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.despesas-row-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 31px;
+  height: 31px;
+  border-radius: 9px;
+  background: #fff0ec;
+  color: #e45b45;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.despesas-category {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #fff4e8;
+  color: #c47b2b;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.despesas-date {
+  color: #8490a1;
+  font-size: 11px;
+}
+
+.despesas-amount {
+  color: #df5945;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.despesas-actions-heading {
+  text-align: center;
+}
+
+.despesas-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.despesas-edit-button,
+.despesas-delete-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.despesas-edit-button {
+  background: #fff4e8;
+  color: #c47b2b;
+}
+
+.despesas-edit-button:hover {
+  background: #ffe7c9;
+  transform: translateY(-2px);
+}
+
+.despesas-delete-button {
+  background: #fff0ec;
+  color: #df5945;
+}
+
+.despesas-delete-button:hover {
+  background: #ffe0d8;
+  transform: translateY(-2px);
+}
+
+.despesas-edit-button:disabled,
+.despesas-delete-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================
+   ESTADO VAZIO
+========================================= */
+
+.despesas-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 230px;
+  padding: 25px;
+  text-align: center;
+  white-space: normal;
+}
+
+.despesas-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #fff0ec;
+  color: #e45b45;
+  font-size: 24px;
+}
+
+.despesas-empty strong {
+  color: #344054;
+  font-size: 14px;
+}
+
+.despesas-empty p {
+  margin: 0;
+  color: #929baa;
+  font-size: 12px;
+}
+
+.despesas-empty button {
+  margin-top: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #e45b45;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.despesas-empty button:hover {
+  background: #ca4936;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 1000px) {
+  .despesas-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .despesas-filter-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 650px) {
+  .despesas-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .despesas-new-button {
+    width: 100%;
+  }
+
+  .despesas-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .despesas-content {
+    padding: 16px;
+  }
+
+  .despesas-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .despesas-filters {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .despesas-filter-actions {
+    grid-column: auto;
+  }
+
+  .despesas-apply-button,
+  .despesas-clear-button {
+    flex: 1;
+  }
+
+  .despesas-summary-card strong {
+    font-size: 20px;
+  }
+}

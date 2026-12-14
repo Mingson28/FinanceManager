@@ -1,4 +1,7 @@
+
 package com.mssystech.finance_manager.dto;
+
+import com.mssystech.finance_manager.model.PerfilUsuario;
 
 public class LoginResponse {
 
@@ -7,6 +10,7 @@ public class LoginResponse {
     private String email;
     private String mensagem;
     private String token;
+    private PerfilUsuario perfil;
 
     public LoginResponse() {
     }
@@ -18,11 +22,23 @@ public class LoginResponse {
             String mensagem,
             String token) {
 
+        this(id, nome, email, mensagem, token, PerfilUsuario.ROLE_USER);
+    }
+
+    public LoginResponse(
+            Long id,
+            String nome,
+            String email,
+            String mensagem,
+            String token,
+            PerfilUsuario perfil) {
+
         this.id = id;
         this.nome = nome;
         this.email = email;
         this.mensagem = mensagem;
         this.token = token;
+        this.perfil = perfil;
     }
 
     public Long getId() {
@@ -63,5 +79,13 @@ public class LoginResponse {
 
     public void setToken(String token) {
         this.token = token;
+    }
+
+    public PerfilUsuario getPerfil() {
+        return perfil;
+    }
+
+    public void setPerfil(PerfilUsuario perfil) {
+        this.perfil = perfil;
     }
 }

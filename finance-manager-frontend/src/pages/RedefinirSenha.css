@@ -1,0 +1,142 @@
+
+/* =====================================================
+   FINANCEMANAGER — PASSWORD RECOVERY
+===================================================== */
+
+.recovery-visual {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.recovery-lock {
+  position: relative;
+  z-index: 2;
+  width: 145px;
+  height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(147, 197, 253, 0.25);
+  border-radius: 38px;
+  background: linear-gradient(
+    145deg,
+    rgba(37, 99, 235, 0.25),
+    rgba(14, 165, 233, 0.12)
+  );
+  color: #93c5fd;
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(15px);
+  animation: recoveryFloat 4s ease-in-out infinite;
+}
+
+.recovery-orbit {
+  position: absolute;
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: recoveryRotate 18s linear infinite;
+}
+
+.recovery-orbit-one {
+  width: 205px;
+  height: 205px;
+}
+
+.recovery-orbit-two {
+  width: 255px;
+  height: 255px;
+  border-style: dashed;
+  border-color: rgba(56, 189, 248, 0.15);
+  animation-direction: reverse;
+  animation-duration: 25s;
+}
+
+@keyframes recoveryFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes recoveryRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.recovery-hint {
+  display: block;
+  margin-top: 8px;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.recovery-login-link {
+  padding: 4px;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.recovery-login-link:hover {
+  color: #1e40af;
+  text-decoration: underline;
+}
+
+/* ==================== RESPONSIVIDADE ==================== */
+
+@media (max-width: 1100px) {
+  .recovery-visual {
+    transform: scale(0.9);
+    transform-origin: left center;
+    margin-bottom: -20px;
+  }
+}
+
+@media (max-width: 850px) {
+  .recovery-visual {
+    margin-left: auto;
+    margin-right: auto;
+    transform-origin: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .recovery-visual {
+    height: 190px;
+    transform: scale(0.8);
+    transform-origin: center;
+    margin-top: 15px;
+    margin-bottom: -20px;
+  }
+
+  .recovery-lock {
+    width: 120px;
+    height: 120px;
+    border-radius: 30px;
+  }
+
+  .recovery-orbit-one {
+    width: 165px;
+    height: 165px;
+  }
+
+  .recovery-orbit-two {
+    width: 205px;
+    height: 205px;
+  }
+}

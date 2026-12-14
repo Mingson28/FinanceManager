@@ -54,3 +54,11 @@ build/
 # Sistema operativo
 .DS_Store
 Thumbs.db
+
+# Backups e dumps SQL
+*.sql
+
+
+# Permitir migrations do Flyway
+!src/main/resources/db/migration/*.sql
+

@@ -7,6 +7,7 @@ import java.util.Optional;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.mssystech.finance_manager.model.PerfilUsuario;
 import com.mssystech.finance_manager.model.Usuario;
 import com.mssystech.finance_manager.repository.UsuarioRepository;
 
@@ -47,6 +48,10 @@ public class UsuarioService {
             );
         }
 
+        // Todo o registo público recebe obrigatoriamente ROLE_USER.
+        usuario.setPerfil(PerfilUsuario.ROLE_USER);
+
+        // Codificar a palavra-passe antes de guardar.
         usuario.setSenha(
             passwordEncoder.encode(usuario.getSenha())
         );

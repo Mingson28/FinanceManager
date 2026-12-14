@@ -1,8 +1,11 @@
+
 package com.mssystech.finance_manager.security;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.*;
+
+import java.util.Optional;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -17,6 +20,9 @@ import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
+import com.mssystech.finance_manager.model.Usuario;
+import com.mssystech.finance_manager.repository.UsuarioRepository;
+
 import jakarta.servlet.FilterChain;
 
 @ExtendWith(MockitoExtension.class)
@@ -24,6 +30,9 @@ class JwtAuthenticationFilterTests {
 
     @Mock
     private JwtService jwtService;
+
+    @Mock
+    private UsuarioRepository usuarioRepository;
 
     @Mock
     private FilterChain filterChain;
@@ -37,7 +46,10 @@ class JwtAuthenticationFilterTests {
     @BeforeEach
     void configurar() {
 
-        filter = new JwtAuthenticationFilter(jwtService);
+        filter = new JwtAuthenticationFilter(
+                jwtService,
+                usuarioRepository
+        );
 
         request = new MockHttpServletRequest();
         response = new MockHttpServletResponse();
@@ -57,8 +69,7 @@ class JwtAuthenticationFilterTests {
         filter.doFilterInternal(request, response, filterChain);
 
         verify(filterChain).doFilter(request, response);
-
-        verifyNoInteractions(jwtService);
+        verifyNoInteractions(jwtService, usuarioRepository);
 
         assertNull(
                 SecurityContextHolder.getContext().getAuthentication()
@@ -74,8 +85,7 @@ class JwtAuthenticationFilterTests {
         filter.doFilterInternal(request, response, filterChain);
 
         verify(filterChain).doFilter(request, response);
-
-        verifyNoInteractions(jwtService);
+        verifyNoInteractions(jwtService, usuarioRepository);
 
         assertNull(
                 SecurityContextHolder.getContext().getAuthentication()
@@ -83,16 +93,25 @@ class JwtAuthenticationFilterTests {
     }
 
     @Test
-    void deveAutenticarQuandoTokenEhValido()
+    void deveAutenticarQuandoTokenEhValidoEUtilizadorExiste()
             throws Exception {
 
         request.addHeader("Authorization", "Bearer token-valido");
+
+        Usuario usuario = new Usuario(
+                "Utilizador Teste",
+                "teste@gmail.com",
+                "senha"
+        );
 
         when(jwtService.validarToken("token-valido"))
                 .thenReturn(true);
 
         when(jwtService.extrairEmail("token-valido"))
                 .thenReturn("teste@gmail.com");
+
+        when(usuarioRepository.findByEmail("teste@gmail.com"))
+                .thenReturn(Optional.of(usuario));
 
         filter.doFilterInternal(request, response, filterChain);
 
@@ -113,6 +132,34 @@ class JwtAuthenticationFilterTests {
 
         verify(jwtService).validarToken("token-valido");
         verify(jwtService).extrairEmail("token-valido");
+
+        verify(usuarioRepository).findByEmail("teste@gmail.com");
+
+        verify(filterChain).doFilter(request, response);
+    }
+
+    @Test
+    void naoDeveAutenticarQuandoUtilizadorNaoExiste()
+            throws Exception {
+
+        request.addHeader("Authorization", "Bearer token-valido");
+
+        when(jwtService.validarToken("token-valido"))
+                .thenReturn(true);
+
+        when(jwtService.extrairEmail("token-valido"))
+                .thenReturn("inexistente@gmail.com");
+
+        when(usuarioRepository.findByEmail("inexistente@gmail.com"))
+                .thenReturn(Optional.empty());
+
+        filter.doFilterInternal(request, response, filterChain);
+
+        assertNull(
+                SecurityContextHolder.getContext().getAuthentication()
+        );
+
+        verify(usuarioRepository).findByEmail("inexistente@gmail.com");
 
         verify(filterChain).doFilter(request, response);
     }
@@ -135,6 +182,8 @@ class JwtAuthenticationFilterTests {
         verify(jwtService).validarToken("token-invalido");
 
         verify(jwtService, never()).extrairEmail(anyString());
+
+        verifyNoInteractions(usuarioRepository);
 
         verify(filterChain).doFilter(request, response);
     }
@@ -177,13 +226,31 @@ class JwtAuthenticationFilterTests {
         when(jwtService.extrairEmail("token-valido"))
                 .thenThrow(new RuntimeException("Erro ao extrair email"));
 
-        SecurityContextHolder.getContext().setAuthentication(
-                new org.springframework.security.authentication
-                        .UsernamePasswordAuthenticationToken(
-                                "utilizador-antigo",
-                                null
-                        )
+        SecurityContextHolder.getContext().setAuthentication(null);
+
+        filter.doFilterInternal(request, response, filterChain);
+
+        assertNull(
+                SecurityContextHolder.getContext().getAuthentication()
         );
+
+        verify(filterChain).doFilter(request, response);
+    }
+
+    @Test
+    void deveLimparContextoQuandoOcorreErroAoConsultarUtilizador()
+            throws Exception {
+
+        request.addHeader("Authorization", "Bearer token-valido");
+
+        when(jwtService.validarToken("token-valido"))
+                .thenReturn(true);
+
+        when(jwtService.extrairEmail("token-valido"))
+                .thenReturn("teste@gmail.com");
+
+        when(usuarioRepository.findByEmail("teste@gmail.com"))
+                .thenThrow(new RuntimeException("Erro na base de dados"));
 
         filter.doFilterInternal(request, response, filterChain);
 

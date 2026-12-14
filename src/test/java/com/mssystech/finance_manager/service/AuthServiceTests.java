@@ -1,7 +1,7 @@
+
 package com.mssystech.finance_manager.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -90,6 +90,7 @@ class AuthServiceTests {
         when(usuarioRepository.findByEmail("teste@gmail.com"))
                 .thenReturn(Optional.of(usuario));
 
+        when(usuario.isAtivo()).thenReturn(true);
         when(usuario.getSenha()).thenReturn("senhaCodificada");
         when(usuario.getId()).thenReturn(1L);
         when(usuario.getNome()).thenReturn("Utilizador Teste");
@@ -168,6 +169,7 @@ class AuthServiceTests {
         when(usuarioRepository.findByEmail("teste@gmail.com"))
                 .thenReturn(Optional.of(usuario));
 
+        when(usuario.isAtivo()).thenReturn(true);
         when(usuario.getSenha()).thenReturn("senhaCodificada");
 
         when(passwordEncoder.matches(
@@ -190,5 +192,33 @@ class AuthServiceTests {
         verifyNoInteractions(jwtService);
         verifyNoInteractions(usuarioService);
     }
-}
 
+    @Test
+    void naoDeveRealizarLoginComContaDesactivada() {
+
+        LoginRequest request = new LoginRequest(
+                "teste@gmail.com",
+                "senha123"
+        );
+
+        Usuario usuario = mock(Usuario.class);
+
+        when(usuarioRepository.findByEmail("teste@gmail.com"))
+                .thenReturn(Optional.of(usuario));
+
+        when(usuario.isAtivo()).thenReturn(false);
+
+        Optional<LoginResponse> resultado =
+                authService.login(request);
+
+        assertTrue(resultado.isEmpty());
+
+        verify(usuarioRepository).findByEmail("teste@gmail.com");
+
+        verify(usuario).isAtivo();
+
+        verifyNoInteractions(passwordEncoder);
+        verifyNoInteractions(jwtService);
+        verifyNoInteractions(usuarioService);
+    }
+}

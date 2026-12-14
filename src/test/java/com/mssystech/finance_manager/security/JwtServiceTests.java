@@ -9,7 +9,9 @@ import javax.crypto.SecretKey;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -19,8 +21,8 @@ import io.jsonwebtoken.security.Keys;
 class JwtServiceTests {
 
     private JwtService jwtService;
-
     private String secret;
+    private SecretKey chave;
 
     @BeforeEach
     void configurar() throws Exception {
@@ -35,6 +37,7 @@ class JwtServiceTests {
         }
 
         secret = Base64.getEncoder().encodeToString(keyBytes);
+        chave = Keys.hmacShaKeyFor(keyBytes);
 
         definirCampo("secret", secret);
         definirCampo("expiration", 86400000L);
@@ -47,6 +50,17 @@ class JwtServiceTests {
 
         campo.setAccessible(true);
         campo.set(jwtService, valor);
+    }
+
+    private String gerarTokenSemEmail() {
+
+        Date agora = new Date();
+
+        return Jwts.builder()
+                .issuedAt(agora)
+                .expiration(new Date(agora.getTime() + 60000))
+                .signWith(chave)
+                .compact();
     }
 
     @Test
@@ -74,6 +88,17 @@ class JwtServiceTests {
     }
 
     @Test
+    void deveRemoverEspacosDoEmailAoGerarToken() {
+
+        String token = jwtService.gerarToken("  teste@gmail.com  ");
+
+        assertEquals(
+                "teste@gmail.com",
+                jwtService.extrairEmail(token)
+        );
+    }
+
+    @Test
     void deveValidarTokenCorrecto() {
 
         String token = jwtService.gerarToken("teste@gmail.com");
@@ -82,21 +107,42 @@ class JwtServiceTests {
     }
 
     @Test
-    void naoDeveValidarTokenInvalido() {
+    void naoDeveValidarTokenNulo() {
 
-        String token = "token.invalido";
-
-        assertFalse(jwtService.validarToken(token));
+        assertFalse(jwtService.validarToken(null));
     }
 
     @Test
-    void naoDeveValidarTokenExpirado() throws Exception {
+    void naoDeveValidarTokenVazio() {
 
-        definirCampo("expiration", -1000L);
+        assertFalse(jwtService.validarToken(""));
+    }
 
-        String token = jwtService.gerarToken("teste@gmail.com");
+    @Test
+    void naoDeveValidarTokenApenasComEspacos() {
 
-        assertFalse(jwtService.validarToken(token));
+        assertFalse(jwtService.validarToken("   "));
+    }
+
+    @Test
+    void naoDeveValidarTokenInvalido() {
+
+        assertFalse(jwtService.validarToken("token.invalido"));
+    }
+
+    @Test
+    void naoDeveValidarTokenExpirado() {
+
+        Date agora = new Date();
+
+        String tokenExpirado = Jwts.builder()
+                .subject("teste@gmail.com")
+                .issuedAt(new Date(agora.getTime() - 10000))
+                .expiration(new Date(agora.getTime() - 5000))
+                .signWith(chave)
+                .compact();
+
+        assertFalse(jwtService.validarToken(tokenExpirado));
     }
 
     @Test
@@ -110,7 +156,8 @@ class JwtServiceTests {
             outraChaveBytes[i] = (byte) (i + 50);
         }
 
-        SecretKey outraChave = Keys.hmacShaKeyFor(outraChaveBytes);
+        SecretKey outraChave =
+                Keys.hmacShaKeyFor(outraChaveBytes);
 
         String tokenOutraChave = Jwts.builder()
                 .subject("teste@gmail.com")
@@ -120,5 +167,140 @@ class JwtServiceTests {
                 .compact();
 
         assertFalse(jwtService.validarToken(tokenOutraChave));
+    }
+
+    @Test
+    void naoDeveValidarTokenSemEmail() {
+
+        String token = gerarTokenSemEmail();
+
+        assertFalse(jwtService.validarToken(token));
+    }
+
+    @Test
+    void naoDeveExtrairEmailDeTokenSemSubject() {
+
+        String token = gerarTokenSemEmail();
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> jwtService.extrairEmail(token)
+        );
+    }
+
+    @Test
+    void naoDeveExtrairEmailDeTokenNulo() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> jwtService.extrairEmail(null)
+        );
+    }
+
+    @Test
+    void naoDeveExtrairEmailDeTokenVazio() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> jwtService.extrairEmail("")
+        );
+    }
+
+    @Test
+    void naoDeveGerarTokenComEmailNulo() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> jwtService.gerarToken(null)
+        );
+    }
+
+    @Test
+    void naoDeveGerarTokenComEmailVazio() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> jwtService.gerarToken("")
+        );
+    }
+
+    @Test
+    void naoDeveGerarTokenComEmailApenasComEspacos() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> jwtService.gerarToken("   ")
+        );
+    }
+
+    @Test
+    void naoDeveGerarTokenComDuracaoZero() throws Exception {
+
+        definirCampo("expiration", 0L);
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> jwtService.gerarToken("teste@gmail.com")
+        );
+    }
+
+    @Test
+    void naoDeveGerarTokenComDuracaoNegativa() throws Exception {
+
+        definirCampo("expiration", -1000L);
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> jwtService.gerarToken("teste@gmail.com")
+        );
+    }
+
+    @Test
+    void naoDeveGerarTokenComChaveNula() throws Exception {
+
+        definirCampo("secret", null);
+
+        assertThrows(
+                IllegalStateException.class,
+                () -> jwtService.gerarToken("teste@gmail.com")
+        );
+    }
+
+    @Test
+    void naoDeveGerarTokenComChaveVazia() throws Exception {
+
+        definirCampo("secret", "   ");
+
+        assertThrows(
+                IllegalStateException.class,
+                () -> jwtService.gerarToken("teste@gmail.com")
+        );
+    }
+
+    @Test
+    void naoDeveGerarTokenComChaveBase64Invalida() throws Exception {
+
+        definirCampo("secret", "%%%");
+
+        assertThrows(
+                IllegalStateException.class,
+                () -> jwtService.gerarToken("teste@gmail.com")
+        );
+    }
+
+    @Test
+    void naoDeveGerarTokenComChaveCriptograficaCurta() throws Exception {
+
+        byte[] chaveCurta = new byte[8];
+
+        String chaveBase64 =
+                Base64.getEncoder().encodeToString(chaveCurta);
+
+        definirCampo("secret", chaveBase64);
+
+        assertThrows(
+                IllegalStateException.class,
+                () -> jwtService.gerarToken("teste@gmail.com")
+        );
     }
 }

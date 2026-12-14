@@ -1,0 +1,147 @@
+
+.nova-transacao-page {
+  width: 100%;
+}
+
+.transacao-form-section {
+  max-width: 850px;
+  margin-top: 30px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.transacao-form-header {
+  margin-bottom: 28px;
+}
+
+.transacao-form-header h2 {
+  margin: 0 0 8px;
+  color: #172554;
+  font-size: 20px;
+}
+
+.transacao-form-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.transacao-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.transacao-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.transacao-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.transacao-form-group label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.transacao-form-group input,
+.transacao-form-group select {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.transacao-form-group input:focus,
+.transacao-form-group select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.transacao-message {
+  padding: 13px 15px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.error-message {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.success-message {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.transacao-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.transacao-form-actions button {
+  min-height: 44px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.transacao-form-actions button[type="submit"] {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.transacao-form-actions button[type="submit"]:hover {
+  background: #1d4ed8;
+}
+
+.transacao-form-actions .cancel-button {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.transacao-form-actions .cancel-button:hover {
+  background: #e2e8f0;
+}
+
+.transacao-form-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .transacao-form-section {
+    padding: 22px 18px;
+  }
+
+  .transacao-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .transacao-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .transacao-form-actions button {
+    width: 100%;
+  }
+}

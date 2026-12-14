@@ -1,6 +1,8 @@
 
 package com.mssystech.finance_manager.config;
 
+import jakarta.servlet.DispatcherType;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -30,34 +32,48 @@ public class SecurityConfig {
 
         http
             .cors(Customizer.withDefaults())
-
             .csrf(csrf -> csrf.disable())
-
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
-
             .authorizeHttpRequests(auth -> auth
 
-                .requestMatchers(
-                    HttpMethod.POST,
-                    "/api/auth/login"
-                ).permitAll()
+                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+
+                .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
 
                 .requestMatchers(
                     HttpMethod.POST,
-                    "/api/usuarios"
+                    "/api/auth/forgot-password",
+                    "/api/auth/reset-password"
                 ).permitAll()
+
+                .requestMatchers(HttpMethod.POST, "/api/usuarios").permitAll()
+
+                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+
+                .requestMatchers(
+                    "/api/transacoes/**",
+                    "/api/resumo/**"
+                ).hasRole("USER")
+
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/usuarios/**"
+                ).hasRole("USER")
+
+                .requestMatchers(
+                    HttpMethod.DELETE,
+                    "/api/usuarios/**"
+                ).hasRole("USER")
 
                 .anyRequest().authenticated()
             )
-
             .exceptionHandling(exception -> exception
                 .authenticationEntryPoint(
                     new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)
                 )
             )
-
             .addFilterBefore(
                 jwtAuthenticationFilter,
                 UsernamePasswordAuthenticationFilter.class

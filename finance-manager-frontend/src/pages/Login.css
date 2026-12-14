@@ -1,0 +1,858 @@
+
+/* =====================================================
+   FINANCEMANAGER — PREMIUM AUTHENTICATION UI
+   Design: Premium Corporate
+===================================================== */
+
+/* ==================== BASE ==================== */
+
+.login-page.auth-page {
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  position: relative;
+  overflow: hidden;
+  background: #071426;
+  color: #ffffff;
+  isolation: isolate;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.login-page *,
+.login-page *::before,
+.login-page *::after {
+  box-sizing: border-box;
+}
+
+/* ==================== FUNDO ==================== */
+
+.auth-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(37, 99, 235, 0.25), transparent 45%),
+    radial-gradient(ellipse at 75% 85%, rgba(14, 165, 233, 0.13), transparent 40%),
+    linear-gradient(135deg, #071426 0%, #102b50 55%, #071426 100%);
+}
+
+.auth-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(3px);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: orbFloat 16s ease-in-out infinite alternate;
+}
+
+.auth-orb-one {
+  width: 420px;
+  height: 420px;
+  top: -150px;
+  left: 5%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.32), transparent 70%);
+}
+
+.auth-orb-two {
+  width: 450px;
+  height: 450px;
+  bottom: -200px;
+  left: 30%;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.22), transparent 70%);
+  animation-delay: -5s;
+}
+
+.auth-orb-three {
+  width: 300px;
+  height: 300px;
+  top: 25%;
+  right: 5%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.2), transparent 70%);
+  animation-delay: -9s;
+}
+
+.auth-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+  background-size: 55px 55px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+@keyframes orbFloat {
+  from {
+    transform: translate3d(-15px, -10px, 0) scale(1);
+  }
+  to {
+    transform: translate3d(30px, 25px, 0) scale(1.12);
+  }
+}
+
+/* ==================== PAINEL ESQUERDO ==================== */
+
+.auth-showcase {
+  min-width: 0;
+  padding: 38px 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.showcase-brand,
+.mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.showcase-logo {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #60a5fa, #2563eb 55%, #0ea5e9);
+  box-shadow:
+    0 8px 25px rgba(37, 99, 235, 0.3),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+  color: white;
+  font-size: 24px;
+  font-weight: 850;
+}
+
+.showcase-content {
+  width: 100%;
+  max-width: 650px;
+  margin: 40px auto 30px;
+  position: relative;
+  z-index: 2;
+}
+
+.showcase-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border: 1px solid rgba(147, 197, 253, 0.2);
+  border-radius: 30px;
+  background: rgba(37, 99, 235, 0.1);
+  color: #bfdbfe;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+  backdrop-filter: blur(10px);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.8);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  50% {
+    opacity: 0.4;
+    transform: scale(0.75);
+  }
+}
+
+.showcase-content h1 {
+  max-width: 650px;
+  margin: 27px 0 18px;
+  color: #ffffff;
+  font-size: clamp(35px, 4vw, 57px);
+  line-height: 1.1;
+  letter-spacing: -2.3px;
+  font-weight: 800;
+}
+
+.showcase-content h1 span {
+  display: block;
+  margin-top: 5px;
+  background: linear-gradient(100deg, #93c5fd, #60a5fa, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.showcase-description {
+  max-width: 510px;
+  color: #a9bdd9;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.showcase-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px 20px;
+  margin-top: 27px;
+}
+
+.showcase-features div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #dbeafe;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.feature-icon {
+  color: #60a5fa;
+  font-size: 19px;
+}
+
+/* ==================== CARTÕES FINANCEIROS ==================== */
+
+.finance-visual {
+  position: relative;
+  width: 100%;
+  max-width: 590px;
+  height: 275px;
+  margin-top: 25px;
+}
+
+.floating-card {
+  position: absolute;
+  border: 1px solid rgba(191, 219, 254, 0.15);
+  border-radius: 17px;
+  background: linear-gradient(
+    145deg,
+    rgba(30, 58, 100, 0.82),
+    rgba(15, 35, 67, 0.75)
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+  animation: cardFloat 6s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.balance-preview {
+  width: 280px;
+  left: 4%;
+  top: 5px;
+  padding: 20px;
+  z-index: 3;
+}
+
+.preview-card-header,
+.balance-preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.preview-card-header {
+  color: #b7c9e2;
+  font-size: 11px;
+}
+
+.preview-icon {
+  color: #60a5fa;
+  font-size: 18px;
+}
+
+.balance-preview > strong {
+  display: block;
+  margin: 15px 0;
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.balance-preview-footer {
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.preview-positive {
+  color: #34d399;
+}
+
+.preview-expense {
+  color: #fca5a5;
+}
+
+.income-preview,
+.expense-preview {
+  width: 175px;
+  padding: 16px;
+}
+
+.income-preview {
+  top: 20px;
+  right: 4%;
+  animation-delay: -2s;
+}
+
+.expense-preview {
+  top: 115px;
+  right: 10%;
+  animation-delay: -3s;
+}
+
+.preview-small-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #b7c9e2;
+  font-size: 11px;
+}
+
+.income-preview strong,
+.expense-preview strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #ffffff;
+  font-size: 17px;
+}
+
+.income-preview > span:last-child,
+.expense-preview > span:last-child {
+  font-size: 10px;
+}
+
+.chart-preview {
+  width: 255px;
+  left: 14%;
+  bottom: 0;
+  padding: 16px;
+  animation-delay: -1s;
+}
+
+.chart-preview-header {
+  display: flex;
+  justify-content: space-between;
+  color: #b7c9e2;
+  font-size: 10px;
+}
+
+.preview-chart-bars {
+  height: 65px;
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  margin-top: 13px;
+}
+
+.preview-chart-bar {
+  flex: 1;
+  min-height: 8px;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(to top, #2563eb, #38bdf8);
+  animation: barPulse 3s ease-in-out infinite alternate;
+  transform-origin: bottom;
+}
+
+.preview-chart-bar:nth-child(2n) {
+  animation-delay: -1s;
+}
+
+.preview-chart-bar:nth-child(3n) {
+  animation-delay: -2s;
+}
+
+@keyframes barPulse {
+  from {
+    transform: scaleY(0.75);
+    opacity: 0.75;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.visual-decoration {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(96, 165, 250, 0.18);
+  pointer-events: none;
+  animation: decorationRotate 18s linear infinite;
+}
+
+.decoration-one {
+  width: 150px;
+  height: 150px;
+  top: 45px;
+  left: 42%;
+}
+
+.decoration-two {
+  width: 95px;
+  height: 95px;
+  bottom: 15px;
+  right: 5%;
+  animation-direction: reverse;
+}
+
+@keyframes decorationRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.showcase-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #7891b4;
+  font-size: 11px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ==================== PAINEL DO FORMULÁRIO ==================== */
+
+.auth-form-panel {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 9%;
+  position: relative;
+  background: rgba(255, 255, 255, 0.98);
+  color: #172554;
+  box-shadow: -15px 0 60px rgba(0, 0, 0, 0.13);
+}
+
+.auth-form-container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-form-content {
+  animation: formSlideIn 0.45s ease both;
+}
+
+@keyframes formSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-heading {
+  margin-bottom: 32px;
+}
+
+.form-welcome {
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.form-heading h2 {
+  margin: 13px 0 9px;
+  color: #102344;
+  font-size: 33px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+.form-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+
+/* ==================== CAMPOS PREMIUM ==================== */
+
+.auth-form-panel .form-group {
+  margin-bottom: 21px;
+  text-align: left;
+}
+
+.auth-form-panel .form-group label {
+  display: block;
+  margin-bottom: 9px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.auth-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 51px;
+  border: 1px solid #dce4ef;
+  border-radius: 11px;
+  background: #f8fafc;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.auth-input-wrapper:hover {
+  border-color: #b8c8dc;
+  background: #ffffff;
+}
+
+.auth-input-wrapper:focus-within {
+  border-color: #3b82f6;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.11);
+}
+
+.auth-input-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  color: #94a3b8;
+  transition: color 0.25s ease;
+}
+
+.auth-input-wrapper:focus-within .auth-input-icon {
+  color: #2563eb;
+}
+
+.auth-form-panel .form-group .auth-input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  min-height: 49px;
+  padding: 13px 14px 13px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  color: #172554;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.auth-form-panel .form-group .auth-input-wrapper input:focus {
+  border: none;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.auth-form-panel .form-group .auth-input-wrapper input::placeholder {
+  color: #9aa8bb;
+}
+
+.password-input-wrapper input {
+  padding-right: 5px !important;
+}
+
+.password-toggle {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 3px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.password-toggle:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+
+/* ==================== BOTÃO PRINCIPAL ==================== */
+
+.auth-submit-button {
+  width: 100%;
+  min-height: 51px;
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #2563eb;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.auth-submit-button:hover:not(:disabled) {
+  background: linear-gradient(110deg, #1d4ed8, #1e40af);
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.3);
+  transform: translateY(-2px);
+}
+
+.auth-submit-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.auth-submit-button span {
+  font-size: 20px;
+  transition: transform 0.2s ease;
+}
+
+.auth-submit-button:hover span {
+  transform: translateX(4px);
+}
+
+.auth-submit-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ==================== MENSAGENS ==================== */
+
+.login-error,
+.login-success {
+  margin-bottom: 18px;
+  padding: 13px 14px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.login-error {
+  border: 1px solid #fecaca;
+  background: #fff1f2;
+  color: #b91c1c;
+}
+
+.login-success {
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+/* ==================== ALTERNAR LOGIN / REGISTO ==================== */
+
+.auth-switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  margin-top: 27px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.auth-switch button {
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.auth-switch button:hover {
+  color: #1e40af;
+  text-decoration: underline;
+}
+
+.auth-switch button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-security-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 48px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.auth-security-note span {
+  color: #2563eb;
+  font-size: 16px;
+}
+
+/* ==================== MARCA MOBILE ==================== */
+
+.mobile-brand {
+  display: none;
+}
+
+/* ==================== RESPONSIVIDADE ==================== */
+
+@media (max-width: 1100px) {
+  .login-page.auth-page {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+
+  .auth-showcase {
+    padding: 30px 5%;
+  }
+
+  .showcase-content h1 {
+    font-size: 40px;
+  }
+
+  .finance-visual {
+    transform: scale(0.88);
+    transform-origin: left top;
+    margin-bottom: -30px;
+  }
+
+  .auth-form-panel {
+    padding: 35px 7%;
+  }
+}
+
+@media (max-width: 850px) {
+  .login-page.auth-page {
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+
+  .auth-showcase {
+    min-height: 600px;
+    padding: 30px 7%;
+  }
+
+  .auth-form-panel {
+    min-height: 600px;
+    padding: 55px 8%;
+  }
+
+  .finance-visual {
+    margin-top: 20px;
+  }
+
+  .showcase-footer {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 520px) {
+  .auth-showcase {
+    min-height: 590px;
+    padding: 25px 22px;
+  }
+
+  .showcase-brand {
+    font-size: 16px;
+  }
+
+  .showcase-content {
+    margin-top: 45px;
+  }
+
+  .showcase-content h1 {
+    font-size: 34px;
+    letter-spacing: -1.5px;
+  }
+
+  .showcase-description {
+    font-size: 13px;
+  }
+
+  .showcase-features {
+    gap: 12px;
+  }
+
+  .showcase-features div {
+    font-size: 11px;
+  }
+
+  .finance-visual {
+    height: 225px;
+    transform: scale(0.75);
+    transform-origin: left top;
+    width: 130%;
+    margin-bottom: -50px;
+  }
+
+  .showcase-footer {
+    flex-direction: column;
+    font-size: 10px;
+  }
+
+  .auth-form-panel {
+    min-height: 580px;
+    padding: 45px 24px;
+  }
+
+  .auth-form-container {
+    max-width: 100%;
+  }
+
+  .form-heading h2 {
+    font-size: 28px;
+  }
+
+  .auth-security-note {
+    margin-top: 40px;
+  }
+}
+
+/* ==================== ACESSIBILIDADE ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

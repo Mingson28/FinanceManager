@@ -22,6 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.mssystech.finance_manager.config.SecurityConfig;
 import com.mssystech.finance_manager.controller.ResumoController;
 import com.mssystech.finance_manager.security.JwtService;
+import com.mssystech.finance_manager.repository.UsuarioRepository;
 import com.mssystech.finance_manager.service.ResumoService;
 
 @WebMvcTest(ResumoController.class)
@@ -36,6 +37,9 @@ class ResumoControllerTests {
 
     @MockitoBean
     private JwtService jwtService;
+
+    @MockitoBean
+    private UsuarioRepository usuarioRepository;
 
     private final String email = "mingson@gmail.com";
 
@@ -65,7 +69,7 @@ class ResumoControllerTests {
         verify(resumoService).obterResumo(email);
     }
 
-    // 2. Impedir acesso sem autenticação
+    // 2. Impedir acesso sem autenticaÃ§Ã£o
 
     @Test
     void naoDevePermitirAcessoSemAutenticacao()
@@ -75,4 +79,5 @@ class ResumoControllerTests {
                 .andExpect(status().isUnauthorized());
     }
 }
+
 

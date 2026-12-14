@@ -27,6 +27,7 @@ import com.mssystech.finance_manager.config.SecurityConfig;
 import com.mssystech.finance_manager.controller.UsuarioController;
 import com.mssystech.finance_manager.model.Usuario;
 import com.mssystech.finance_manager.security.JwtService;
+import com.mssystech.finance_manager.repository.UsuarioRepository;
 import com.mssystech.finance_manager.service.UsuarioService;
 
 @WebMvcTest(UsuarioController.class)
@@ -41,6 +42,9 @@ class UsuarioControllerTests {
 
     @MockitoBean
     private JwtService jwtService;
+
+    @MockitoBean
+    private UsuarioRepository usuarioRepository;
 
     private final String email = "mingson@gmail.com";
 
@@ -118,7 +122,7 @@ class UsuarioControllerTests {
 
         when(usuarioService.salvar(any(Usuario.class)))
                 .thenThrow(new IllegalArgumentException(
-                        "Este email já está registado."
+                        "Este email jÃ¡ estÃ¡ registado."
                 ));
 
         mockMvc.perform(post("/api/usuarios")
@@ -132,7 +136,7 @@ class UsuarioControllerTests {
                         """))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.message")
-                        .value("Este email já está registado."));
+                        .value("Este email jÃ¡ estÃ¡ registado."));
     }
 
     // 5. Eliminar utilizador existente
@@ -167,7 +171,7 @@ class UsuarioControllerTests {
                         .value("Utilizador não encontrado."));
     }
 
-    // 7. Impedir consulta sem autenticação
+    // 7. Impedir consulta sem autenticaÃ§Ã£o
 
     @Test
     void naoDevePermitirConsultaSemAutenticacao()
@@ -177,7 +181,7 @@ class UsuarioControllerTests {
                 .andExpect(status().isUnauthorized());
     }
 
-    // 8. Impedir eliminação sem autenticação
+    // 8. Impedir eliminaÃ§Ã£o sem autenticaÃ§Ã£o
 
     @Test
     void naoDevePermitirEliminacaoSemAutenticacao()
@@ -187,4 +191,5 @@ class UsuarioControllerTests {
                 .andExpect(status().isUnauthorized());
     }
 }
+
 

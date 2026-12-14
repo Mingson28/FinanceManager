@@ -32,6 +32,7 @@ import com.mssystech.finance_manager.config.SecurityConfig;
 import com.mssystech.finance_manager.controller.TransacaoController;
 import com.mssystech.finance_manager.model.Transacao;
 import com.mssystech.finance_manager.security.JwtService;
+import com.mssystech.finance_manager.repository.UsuarioRepository;
 import com.mssystech.finance_manager.service.TransacaoService;
 
 @WebMvcTest(TransacaoController.class)
@@ -47,20 +48,23 @@ class TransacaoControllerTests {
     @MockitoBean
     private JwtService jwtService;
 
+    @MockitoBean
+    private UsuarioRepository usuarioRepository;
+
     private final String email = "mingson@gmail.com";
 
     private Transacao criarTransacao() {
         return new Transacao(
-                "Salário",
+                "SalÃ¡rio",
                 new BigDecimal("28000"),
                 "RECEITA",
-                "Salário",
+                "SalÃ¡rio",
                 LocalDate.of(2026, 12, 6),
                 null
         );
     }
 
-    // TESTE 1: Listar transações
+    // TESTE 1: Listar transaÃ§Ãµes
     @Test
     @WithMockUser(username = "mingson@gmail.com")
     void deveListarTransacoesComSucesso() throws Exception {
@@ -73,7 +77,7 @@ class TransacaoControllerTests {
 
         mockMvc.perform(get("/api/transacoes"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].descricao").value("Salário"))
+                .andExpect(jsonPath("$[0].descricao").value("SalÃ¡rio"))
                 .andExpect(jsonPath("$[0].tipo").value("RECEITA"));
 
         verify(transacaoService).filtrarPorUsuario(
@@ -81,7 +85,7 @@ class TransacaoControllerTests {
         );
     }
 
-    // TESTE 2: Consultar transação existente
+    // TESTE 2: Consultar transaÃ§Ã£o existente
     @Test
     @WithMockUser(username = "mingson@gmail.com")
     void deveBuscarTransacaoPorIdComSucesso() throws Exception {
@@ -93,12 +97,12 @@ class TransacaoControllerTests {
 
         mockMvc.perform(get("/api/transacoes/1"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.descricao").value("Salário"));
+                .andExpect(jsonPath("$.descricao").value("SalÃ¡rio"));
 
         verify(transacaoService).buscarPorIdEUsuario(1L, email);
     }
 
-    // TESTE 3: Consultar transação inexistente
+    // TESTE 3: Consultar transaÃ§Ã£o inexistente
     @Test
     @WithMockUser(username = "mingson@gmail.com")
     void deveRetornar404QuandoTransacaoNaoExiste() throws Exception {
@@ -112,7 +116,7 @@ class TransacaoControllerTests {
                         .value("Transação não encontrada."));
     }
 
-    // TESTE 4: Registar transação
+    // TESTE 4: Registar transaÃ§Ã£o
     @Test
     @WithMockUser(username = "mingson@gmail.com")
     void deveRegistarTransacaoComSucesso() throws Exception {
@@ -125,10 +129,10 @@ class TransacaoControllerTests {
 
         String json = """
                 {
-                    "descricao": "Salário",
+                    "descricao": "SalÃ¡rio",
                     "valor": 28000,
                     "tipo": "RECEITA",
-                    "categoria": "Salário",
+                    "categoria": "SalÃ¡rio",
                     "data": "2026-12-06"
                 }
                 """;
@@ -137,7 +141,7 @@ class TransacaoControllerTests {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.descricao").value("Salário"))
+                .andExpect(jsonPath("$.descricao").value("SalÃ¡rio"))
                 .andExpect(jsonPath("$.tipo").value("RECEITA"));
 
         verify(transacaoService).salvar(
@@ -145,7 +149,7 @@ class TransacaoControllerTests {
         );
     }
 
-    // TESTE 5: Actualizar transação existente
+    // TESTE 5: Actualizar transaÃ§Ã£o existente
     @Test
     @WithMockUser(username = "mingson@gmail.com")
     void deveAtualizarTransacaoComSucesso() throws Exception {
@@ -158,10 +162,10 @@ class TransacaoControllerTests {
 
         String json = """
                 {
-                    "descricao": "Salário actualizado",
+                    "descricao": "SalÃ¡rio actualizado",
                     "valor": 30000,
                     "tipo": "RECEITA",
-                    "categoria": "Salário",
+                    "categoria": "SalÃ¡rio",
                     "data": "2026-12-06"
                 }
                 """;
@@ -170,14 +174,14 @@ class TransacaoControllerTests {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.descricao").value("Salário"));
+                .andExpect(jsonPath("$.descricao").value("SalÃ¡rio"));
 
         verify(transacaoService).atualizar(
                 eq(1L), any(Transacao.class), eq(email)
         );
     }
 
-    // TESTE 6: Actualizar transação inexistente
+    // TESTE 6: Actualizar transaÃ§Ã£o inexistente
     @Test
     @WithMockUser(username = "mingson@gmail.com")
     void deveRetornar404AoAtualizarTransacaoInexistente()
@@ -189,10 +193,10 @@ class TransacaoControllerTests {
 
         String json = """
                 {
-                    "descricao": "Salário",
+                    "descricao": "SalÃ¡rio",
                     "valor": 28000,
                     "tipo": "RECEITA",
-                    "categoria": "Salário",
+                    "categoria": "SalÃ¡rio",
                     "data": "2026-12-06"
                 }
                 """;
@@ -205,7 +209,7 @@ class TransacaoControllerTests {
                         .value("Transação não encontrada."));
     }
 
-    // TESTE 7: Eliminar transação existente
+    // TESTE 7: Eliminar transaÃ§Ã£o existente
     @Test
     @WithMockUser(username = "mingson@gmail.com")
     void deveEliminarTransacaoComSucesso() throws Exception {
@@ -219,7 +223,7 @@ class TransacaoControllerTests {
         verify(transacaoService).eliminar(1L, email);
     }
 
-    // TESTE 8: Eliminar transação inexistente
+    // TESTE 8: Eliminar transaÃ§Ã£o inexistente
     @Test
     @WithMockUser(username = "mingson@gmail.com")
     void deveRetornar404AoEliminarTransacaoInexistente()
@@ -234,7 +238,7 @@ class TransacaoControllerTests {
                         .value("Transação não encontrada."));
     }
 
-    // TESTE 9: Impedir acesso sem autenticação
+    // TESTE 9: Impedir acesso sem autenticaÃ§Ã£o
     @Test
     void naoDevePermitirAcessoSemAutenticacao() throws Exception {
 
@@ -242,7 +246,7 @@ class TransacaoControllerTests {
                 .andExpect(status().isUnauthorized());
     }
 
-    // TESTE 10: Listar transações com todos os filtros
+    // TESTE 10: Listar transaÃ§Ãµes com todos os filtros
     @Test
     @WithMockUser(username = "mingson@gmail.com")
     void deveListarTransacoesComFiltros() throws Exception {
@@ -255,30 +259,30 @@ class TransacaoControllerTests {
         when(transacaoService.filtrarPorUsuario(
                 email,
                 "RECEITA",
-                "Salário",
+                "SalÃ¡rio",
                 dataInicial,
                 dataFinal
         )).thenReturn(List.of(transacao));
 
         mockMvc.perform(get("/api/transacoes")
                 .param("tipo", "RECEITA")
-                .param("categoria", "Salário")
+                .param("categoria", "SalÃ¡rio")
                 .param("dataInicial", "2026-12-01")
                 .param("dataFinal", "2026-12-31"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].tipo").value("RECEITA"))
-                .andExpect(jsonPath("$[0].descricao").value("Salário"));
+                .andExpect(jsonPath("$[0].descricao").value("SalÃ¡rio"));
 
         verify(transacaoService).filtrarPorUsuario(
                 email,
                 "RECEITA",
-                "Salário",
+                "SalÃ¡rio",
                 dataInicial,
                 dataFinal
         );
     }
 
-    // TESTE 11: Listar quando não existem transações
+    // TESTE 11: Listar quando nÃ£o existem transaÃ§Ãµes
     @Test
     @WithMockUser(username = "mingson@gmail.com")
     void deveRetornarListaVaziaQuandoNaoExistemTransacoes()
@@ -297,3 +301,4 @@ class TransacaoControllerTests {
         );
     }
 }
+

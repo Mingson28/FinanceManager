@@ -1,3 +1,4 @@
+
 package com.mssystech.finance_manager.service;
 
 import java.util.Optional;
@@ -56,6 +57,11 @@ public class AuthService {
 
         Usuario usuario = usuarioOptional.get();
 
+        // Impedir login de contas desactivadas
+        if (!usuario.isAtivo()) {
+            return Optional.empty();
+        }
+
         boolean senhaValida = passwordEncoder.matches(
             request.getSenha(),
             usuario.getSenha()
@@ -72,7 +78,8 @@ public class AuthService {
             usuario.getNome(),
             usuario.getEmail(),
             "Login realizado com sucesso!",
-            token
+            token,
+            usuario.getPerfil()
         );
 
         return Optional.of(resposta);
