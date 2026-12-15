@@ -19,4 +19,4 @@ COPY --from=build /app/target/*.jar app.jar
 
 EXPOSE 8080
 
-ENTRYPOINT ["sh", "-c", "java -Dserver.address=0.0.0.0 -Dserver.port=${PORT:-10000} -jar app.jar"]
+ENTRYPOINT ["sh", "-c", "java -Xms64m -Xmx256m -XX:MaxMetaspaceSize=128m -Dserver.address=0.0.0.0 -Dserver.port=${PORT:-10000} -jar app.jar"]
